@@ -8,6 +8,12 @@ builds:
     binary: oidc-token
     env:
       - CGO_ENABLED=0
+    # Repeatable: the same source and Go version always give the same binary.
+    flags:
+      - -trimpath
+      - -buildvcs=false
+    ldflags:
+      - -s -w
     goos:
       - linux
       - darwin
