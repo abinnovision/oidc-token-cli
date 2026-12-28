@@ -261,11 +261,14 @@ func TestPlan_ExplicitDeviceCode_NonInteractive_FailsFast(t *testing.T) {
 	}
 }
 
-func TestPlan_ExplicitDeviceCode_NoTTY_FailsFast(t *testing.T) {
+func TestPlan_ExplicitDeviceCode_NoTTY_UsesDeviceCode(t *testing.T) {
 	p := &fakeProvider{supportsAuthcode: true, supportsDevice: true}
-	_, err := plan(p, GrantDeviceCode, Environment{TTY: false, Display: true}, false)
-	if !errors.Is(err, ErrInteractionUnavailable) {
-		t.Fatalf("err = %v, want wrapping ErrInteractionUnavailable: device-code needs an attended terminal", err)
+	order, err := plan(p, GrantDeviceCode, Environment{TTY: false, Display: false}, false)
+	if err != nil {
+		t.Fatalf("plan: %v", err)
+	}
+	if len(order) != 1 || order[0] != grantDeviceCodeURN {
+		t.Fatalf("order = %v, want [device-code]: the caller can pass the link on", order)
 	}
 }
 
