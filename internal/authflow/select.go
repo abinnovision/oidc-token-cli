@@ -46,11 +46,11 @@ const maxInteractiveAttempts = 2
 
 // ErrInteractionUnavailable is returned when no grant plan() considered is
 // actually viable in the current environment: authcode needs a browser,
-// device-code needs an attended terminal (and not --non-interactive), and
-// neither condition holds. Every returned error wraps this sentinel with
-// %w plus a diagnostic built from the actual negotiation (see
-// negotiationDiagnostic), so callers can both errors.Is against a stable
-// value and print a human-readable reason.
+// device-code needs a person (in auto mode at the terminal, and never with
+// --non-interactive), and neither condition holds. Every returned error
+// wraps this sentinel with %w plus a diagnostic built from the actual
+// negotiation (see negotiationDiagnostic), so callers can both errors.Is
+// against a stable value and print a human-readable reason.
 var ErrInteractionUnavailable = errors.New("authflow: no viable login method")
 
 // grantSource is the subset of *oidc.Provider that grant selection needs.
@@ -101,8 +101,10 @@ func negotiationDiagnostic(p grantSource, env Environment, nonInteractive bool) 
 // authcode only ever needs a browser (it never reads stdin — the terminal
 // just waits for the loopback callback), so it's viable under
 // --non-interactive whenever a browser is available. device-code needs a
-// human to read the user_code off stderr, so it requires an attended
-// terminal AND is excluded outright by --non-interactive.
+// human to open the link printed to stderr, so --non-interactive excludes it
+// outright, and auto only picks it on an attended terminal. An explicit
+// --grant-type=device-code works without one, because the caller can pass the
+// link on.
 func plan(p grantSource, grantType GrantType, env Environment, nonInteractive bool) ([]Grant, error) {
 	authcodeAdvertised := p.SupportsGrant(string(grantAuthorizationCode))
 	deviceAdvertised := p.SupportsDeviceCode() && p.SupportsGrant(string(grantDeviceCodeURN))
@@ -124,8 +126,8 @@ func plan(p grantSource, grantType GrantType, env Environment, nonInteractive bo
 		if !deviceAdvertised {
 			return nil, fmt.Errorf("authflow: issuer does not support the device-code grant (issuer advertises: %s)", p.AdvertisedGrants())
 		}
-		if !deviceViable {
-			return nil, fmt.Errorf("%w: --grant-type=device-code requires an attended terminal; %s", ErrInteractionUnavailable, negotiationDiagnostic(p, env, nonInteractive))
+		if nonInteractive {
+			return nil, fmt.Errorf("%w: --grant-type=device-code requires a person to open its link; %s", ErrInteractionUnavailable, negotiationDiagnostic(p, env, nonInteractive))
 		}
 		return []Grant{grantDeviceCodeURN}, nil
 

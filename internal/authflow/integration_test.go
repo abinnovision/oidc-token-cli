@@ -263,7 +263,7 @@ func TestIntegration_RefreshFails_NonInteractive_FastFail(t *testing.T) {
 	if !errors.Is(err, runner.ErrLoginFailed) {
 		t.Fatalf("error = %v, want wrapping runner.ErrLoginFailed", err)
 	}
-	if !strings.Contains(err.Error(), "no viable login method") && !strings.Contains(err.Error(), "requires an attended terminal") {
+	if !strings.Contains(err.Error(), "no viable login method") && !strings.Contains(err.Error(), "requires a person to open its link") {
 		t.Fatalf("error = %v, want it to explain the device-code grant isn't viable", err)
 	}
 	if prompt.Len() != 0 {
@@ -365,7 +365,7 @@ func TestIntegration_ExplicitDeviceCode_NonInteractive_FailsFast(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected an explicit --grant-type=device-code request to fail under --non-interactive")
 	}
-	if !strings.Contains(err.Error(), "requires an attended terminal") {
+	if !strings.Contains(err.Error(), "requires a person to open its link") {
 		t.Fatalf("error = %v, want a reason specific to the explicit grant request", err)
 	}
 }

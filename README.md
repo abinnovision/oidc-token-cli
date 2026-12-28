@@ -153,7 +153,9 @@ authorization endpoint), it falls back to the other viable grant once.
 
 `--grant-type=authcode` or `=device-code` forces one grant and fails fast
 if it isn't viable, with a diagnostic describing what the IdP offers and
-why browser/terminal viability failed.
+why browser/terminal viability failed. An explicit `device-code` does not
+need a TTY: the link goes to stderr, so a script or an agent can pass it on
+to a person.
 
 ### Confidential clients
 
