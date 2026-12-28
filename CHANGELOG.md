@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/abinnovision/oidc-token-cli/compare/v0.10.0...v0.11.0) (2026-12-28)
+
+
+### Features
+
+* make release binaries reproducible ([#48](https://github.com/abinnovision/oidc-token-cli/issues/48)) ([74712a5](https://github.com/abinnovision/oidc-token-cli/commit/74712a5d038d03bce553850aac958b8152ff3f45))
+
 ## [0.10.0](https://github.com/abinnovision/oidc-token-cli/compare/v0.9.0...v0.10.0) (2026-07-20)
 
 
