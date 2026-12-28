@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/abinnovision/oidc-token-cli/compare/v0.11.0...v0.12.0) (2026-12-28)
+
+
+### Features
+
+* allow an explicit device login without a terminal ([#50](https://github.com/abinnovision/oidc-token-cli/issues/50)) ([0bab756](https://github.com/abinnovision/oidc-token-cli/commit/0bab756a21c8ffd74d4c3ec84cd050b1858dfcaa))
+
 ## [0.11.0](https://github.com/abinnovision/oidc-token-cli/compare/v0.10.0...v0.11.0) (2026-12-28)
 
 
