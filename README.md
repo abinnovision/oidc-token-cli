@@ -29,7 +29,7 @@ Nothing is hardcoded to a specific issuer or client:
 Homebrew (macOS/Linux):
 
 ```sh
-brew install abinnovision/tap/oidc-token
+brew install abinnovision/tap/oidc-token-cli
 ```
 
 With the Go toolchain:
